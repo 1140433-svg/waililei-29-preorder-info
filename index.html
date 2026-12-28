@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7f4ef">
+  <meta name="description" content="蛙哩咧－攤位嘓二九預購說明，包含成單門檻、送單規則、取餐付款與修改方式。">
+  <title>蛙哩咧-攤位嘓二九-預購說明網站</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #174b4d;
+      --muted: #527775;
+      --deep: #176568;
+      --teal: #378e87;
+      --mint: #e7f4ef;
+      --paper: #fffefa;
+      --line: #d6e9df;
+      --gold: #d6a64f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(153, 206, 184, .34), transparent 28rem),
+        radial-gradient(ellipse at 94% 46%, rgba(139, 195, 190, .26), transparent 30rem),
+        linear-gradient(160deg, #eff8f2, #dcefeb 60%, #e8f4eb);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.8;
+    }
+
+    .pond {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .leaf {
+      position: absolute;
+      width: min(28vw, 290px);
+      opacity: .48;
+      filter: drop-shadow(0 10px 12px rgba(28, 93, 79, .12));
+    }
+
+    .leaf-one { top: 7%; left: -7%; transform: rotate(-16deg); }
+    .leaf-two { top: 43%; right: -9%; width: min(25vw, 250px); transform: rotate(28deg); opacity: .34; }
+    .lotus {
+      position: absolute;
+      bottom: 3%;
+      left: 3%;
+      width: min(16vw, 165px);
+      opacity: .68;
+    }
+
+    .page {
+      width: min(100% - 32px, 840px);
+      margin: 0 auto;
+      padding: 46px 0 64px;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 46px 36px 40px;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 30px;
+      color: #f5fffb;
+      background: linear-gradient(135deg, #1d6868, #368f84 58%, #6bad91);
+      box-shadow: 0 20px 50px rgba(31, 99, 87, .18);
+    }
+
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(224, 255, 242, .24);
+      border-radius: 50%;
+      width: 270px;
+      height: 270px;
+      right: -76px;
+      top: -158px;
+    }
+    header::after { width: 340px; height: 340px; right: -110px; top: -192px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: #d9f4e9;
+      font-size: .84rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: #d9f4e9; }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(1.75rem, 5vw, 2.8rem);
+      line-height: 1.3;
+      letter-spacing: .04em;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 1;
+      max-width: 570px;
+      margin: 16px 0 0;
+      color: #e3f6ed;
+      font-size: 1rem;
+    }
+
+    .pond-mark {
+      position: absolute;
+      width: 142px;
+      right: 40px;
+      bottom: 14px;
+      opacity: .86;
+    }
+
+    .notice {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 17px;
+      padding: 22px 26px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 20px;
+      background: rgba(255, 254, 250, .91);
+      box-shadow: 0 8px 26px rgba(33, 99, 83, .07);
+      backdrop-filter: blur(7px);
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #c5e1d5;
+      border-radius: 16px 16px 16px 5px;
+      color: var(--deep);
+      background: #e9f5ee;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0 0 5px;
+      color: #205f5d;
+      font-size: 1.13rem;
+      letter-spacing: .035em;
+    }
+
+    .rule p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .emphasis { color: #176568; font-weight: 750; }
+    .deadline { color: #a45b48; font-weight: 750; }
+
+    .closing {
+      margin: 22px 6px 0;
+      color: #45736d;
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: #62827a;
+      text-align: center;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 600px) {
+      .page { width: min(100% - 22px, 840px); padding: 18px 0 38px; }
+      header { padding: 34px 23px 32px; border-radius: 23px; }
+      .intro { max-width: 90%; font-size: .94rem; }
+      .pond-mark { width: 90px; right: 13px; bottom: 12px; opacity: .52; }
+      .rule { grid-template-columns: 42px 1fr; gap: 12px; padding: 18px 15px; border-radius: 17px; }
+      .number { width: 38px; height: 38px; border-radius: 13px 13px 13px 4px; font-size: .87rem; }
+      h2 { font-size: 1.04rem; }
+      .rule p { font-size: .91rem; }
+      .leaf-one { width: 190px; }
+      .lotus { width: 95px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pond-mark { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    }
+  </style>
+</head>
+<body>
+  <div class="pond" aria-hidden="true">
+    <svg class="leaf leaf-one" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M119 151C73 148 28 119 27 73c34 8 62 27 82 57C96 91 99 53 119 20c22 33 25 72 11 110 20-30 48-49 83-57-2 46-46 75-94 78Z" fill="#6fb291"/>
+      <path d="M119 151 119 20m0 131L35 78m84 73 83-73m-83 70-12-72m11 72 15-72" fill="none" stroke="#d8f0df" stroke-width="2" opacity=".8"/>
+    </svg>
+    <svg class="leaf leaf-two" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+      <path d="M119 151C73 148 28 119 27 73c34 8 62 27 82 57C96 91 99 53 119 20c22 33 25 72 11 110 20-30 48-49 83-57-2 46-46 75-94 78Z" fill="#67aa9a"/>
+      <path d="M119 151 119 20m0 131L35 78m84 73 83-73" fill="none" stroke="#e1f4e9" stroke-width="2" opacity=".8"/>
+    </svg>
+    <svg class="lotus" viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg">
+      <path d="M64 72C35 52 47 28 64 5c18 23 30 47 0 67Z" fill="#f3b4be"/>
+      <path d="M64 72C38 65 28 43 33 22c20 8 37 26 31 50Z" fill="#ffd0cf"/>
+      <path d="M65 72C82 46 99 38 116 40c-5 24-23 38-51 32Z" fill="#ec9eaf"/>
+      <path d="M65 72C85 67 99 76 108 93c-19 6-37 0-43-21Z" fill="#f4b4bd"/>
+      <path d="M63 72C55 93 39 102 20 97c6-18 20-29 43-25Z" fill="#ffd0cf"/>
+      <path d="M65 72C54 53 44 43 33 41" fill="none" stroke="#fff1df" stroke-width="2"/>
+      <ellipse cx="65" cy="69" rx="8" ry="5" fill="#e2b95f"/>
+      <path d="M65 94v19m0-4c-15-13-31-13-44-2 16 16 31 17 44 9 13 8 28 7 44-9-13-11-29-11-44 2" fill="#5b9e79"/>
+    </svg>
+  </div>
+
+  <main class="page">
+    <header>
+      <p class="eyebrow">PRE-ORDER GUIDE・預購須知</p>
+      <h1>蛙哩咧-攤位嘓二九-預購說明網站</h1>
+      <p class="intro">下單前請先閱讀以下說明，協助我們順利統計、備料與安排取餐。謝謝每一班的支持！</p>
+      <svg class="pond-mark" viewBox="0 0 160 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 92c30-13 52-13 78 0 22 11 42 10 66-1" fill="none" stroke="#c4ead8" stroke-width="2" opacity=".7"/>
+        <path d="M70 77C45 56 56 35 71 14c17 21 27 42-1 63Z" fill="#f4c1c7"/>
+        <path d="M70 77C49 70 40 52 45 34c17 7 31 22 25 43Z" fill="#ffd9d8"/>
+        <path d="M72 77c16-22 31-29 46-27-5 20-20 32-46 27Z" fill="#edabb9"/>
+        <path d="M71 83c-20 17-39 17-54 4 15-14 32-16 54-4Zm1 0c19 17 39 17 54 4-15-14-33-16-54-4Z" fill="#8fc8a5"/>
+        <ellipse cx="71" cy="75" rx="6" ry="4" fill="#ead18a"/>
+      </svg>
+    </header>
+
+    <section class="notice" aria-label="預購注意事項">
+      <article class="rule">
+        <div class="number" aria-hidden="true">01</div>
+        <div>
+          <h2>成單門檻｜滿 5 份即可成單</h2>
+          <p>以「班級」為單位進行團購，每單合計至少須滿 <span class="emphasis">5 份（含）</span>以上；餐點與飲料可混搭計算。送單前請務必協助加總數量與金額。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">02</div>
+        <div>
+          <h2>一班一單｜請由班級負責人統一送單</h2>
+          <p>為方便統計與備料，每班僅受理一張預購單。請各班負責人先統整全班數量，再統一交單。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">03</div>
+        <div>
+          <h2>取餐與付款｜確認餐點後現場付款</h2>
+          <p>園遊會當天請派遣該單代表（1～2 人）至本攤位，報上「訂購班級」取餐。現場確認餐點無誤後，請於取餐同時付款；也請盡量自備剛好的零錢或百元鈔，加速取餐流程。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">04</div>
+        <div>
+          <h2>代表人聯絡資訊｜僅用於訂單與取餐聯繫</h2>
+          <p>班級代表人請於紙本預購單上提供可聯絡資訊，例如電話號碼、LINE 或 IG 帳號。資料僅用於更改訂單內容以及聯絡取餐。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">05</div>
+        <div>
+          <h2>逾時保留規範｜請於指定時段內取餐</h2>
+          <p>預購餐點皆為當日新鮮現做，請務必於指定取餐時段內前來領取。若超過時間未取且未提前聯繫，本攤位將視情況釋出餐點給現場客人，敬請見諒。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">06</div>
+        <div>
+          <h2>加單與修改｜請於收單截止日前聯繫</h2>
+          <p>預購單送出後，若需追加數量或修改內容，請務必於<span class="deadline">收單截止日前</span>私訊聯絡 209 班負責人；逾期恕不受理。</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="number" aria-hidden="true">07</div>
+        <div>
+          <h2>環保小提醒｜大量團購歡迎自備容器</h2>
+          <p>為響應環保，大量團購建議由代表取餐時自備大型購物袋或紙箱裝載，避免手提不便。</p>
+        </div>
+      </article>
+    </section>
+
+    <p class="closing">感謝配合，期待在園遊會與大家相見！</p>
+    <footer>蛙哩咧 ・ 攤位嘓二九<br>製作人：嘓二九宣傳_山蘇孢子（白骨精）</footer>
+  </main>
+</body>
+</html>
